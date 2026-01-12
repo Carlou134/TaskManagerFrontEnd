@@ -1,0 +1,65 @@
+*{
+  padding: 5px;
+}
+
+.register{
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+.register-card{
+  width: 500px;
+}
+
+
+section {
+  display: flex;
+  align-items: center;
+}
+
+.example-label {
+  font-size: 14px;
+  margin: 0 16px 0 8px;
+  min-width: 120px;
+}
+
+.example-button-row .mat-mdc-button-base {
+  margin: 8px 8px 8px 0;
+}
+
+.example-flex-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+mat-card-header{
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.card-body{
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+mat-form-field{
+  width: 100%;
+}
+
+.register-form__button, .login-button__register, .register-error_message{
+  justify-self: center;
+}
+
+.register-button__login, .register-error_message{
+  text-align: center;
+}
+
+.register-error_message{
+  color: red;
+}

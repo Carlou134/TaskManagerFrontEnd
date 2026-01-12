@@ -1,1 +1,65 @@
-<p>register-user works!</p>
+<div class="register">
+  <mat-card appearance="outlined" class="register-card">
+    <mat-card-header>
+      <mat-card-title>Task Manager</mat-card-title>
+      <mat-card-subtitle>Register</mat-card-subtitle>
+    </mat-card-header>
+    <div class="card-body">
+      <section>
+        <form class="register-form" [formGroup]="registerForm" (submit)="onSubmit()">
+          <div class="register-form__inputs">
+            <mat-form-field class="example-full-width">
+                <mat-label>Username</mat-label>
+                <input matInput formControlName="name">
+
+                @if(registerForm.get('name')?.hasError('required') &&
+                registerForm.get('name')?.touched) {
+                  <mat-error>The username is required</mat-error>
+                }
+            </mat-form-field>
+
+            <br>
+            <mat-form-field class="example-full-width">
+                <mat-label>Email</mat-label>
+                <input matInput formControlName="email">
+
+                @if(registerForm.get('email')?.hasError('required') &&
+                registerForm.get('email')?.touched) {
+                  <mat-error>The email is required</mat-error>
+                }
+
+                @if(registerForm.get('email')?.hasError('email')) {
+                  <mat-error>Invalid email</mat-error>
+                }
+            </mat-form-field>
+
+            <br>
+            <mat-form-field class="example-full-width">
+                <mat-label>Password</mat-label>
+                <input matInput formControlName="password" type="password">
+                @if(registerForm.get('password')?.hasError('required') &&
+                registerForm.get('password')?.touched) {
+                  <mat-error>The password is required</mat-error>
+                }
+
+                @if(registerForm.get('password')?.hasError('minLength')) {
+                  <mat-error>Minimum 8 characters</mat-error>
+                }
+            </mat-form-field>
+          </div>
+
+          <div class="register-error_message">
+            <p>{{ errorMessage }}</p>
+          </div>
+
+          <div class="register-form__button">
+            <button mat-flat-button type="submit">Registrar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <div class="register-button__login">
+          <button mat-button routerLink="/login">Regresar</button>
+      </div>
+  </mat-card>
+</div>
