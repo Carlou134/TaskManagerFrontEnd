@@ -1,4 +1,4 @@
 export interface AuthResponse{
-  Token: string,
+  token: string,
   ExpireMinutes: number
 }

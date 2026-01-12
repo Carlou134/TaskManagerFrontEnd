@@ -22,7 +22,7 @@ export class LoginService {
   }
 
   saveSession(response: AuthResponse){
-    localStorage.setItem('token', response.Token);
+    localStorage.setItem('token', response.token);
   }
 
   getToken(): string | null{
