@@ -30,6 +30,26 @@ export class LoginService {
   }
 
   isAuthenticated(): boolean{
-    return !!this.getToken();
+    const token = this.getToken();
+    if (!token) return false;
+
+    if (this.isTokenExpired(token)) {
+      this.logout();
+      return false;
+    }
+    return true;
+  }
+
+  // Client-side check only: it reads `exp` but cannot verify the signature.
+  // The backend remains the source of truth (401 is handled in authInterceptor).
+  private isTokenExpired(token: string): boolean {
+    try {
+      const payload = token.split('.')[1];
+      const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
+      const { exp } = JSON.parse(atob(base64)) as { exp?: number };
+      return typeof exp === 'number' && exp * 1000 <= Date.now();
+    } catch {
+      return true;
+    }
   }
 }
